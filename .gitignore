@@ -1,0 +1,6 @@
+/build/
+/vendor/
+/.phpunit.cache/
+/.phpstan-cache/
+/resources/AddFoods_RP.mcpack
+/resources/AddFoods_RP.mcpack.*
