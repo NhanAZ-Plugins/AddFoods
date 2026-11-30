@@ -5,7 +5,7 @@ AddFoodsMods registers nine custom food items through the Customies item registr
 ## Requirements
 
 - Axolotl-MP with Customies installed.
-- PHP 8.4 or 8.5.
+- PHP 8.4.
 
 ## Install
 
