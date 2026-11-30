@@ -48,7 +48,8 @@ final class FoodCatalog{
 		}
 		return CompoundTag::create()
 			->setTag("components", CompoundTag::create()
-				->setTag("minecraft:icon", CompoundTag::create()->setString("texture", $identifier))
+				->setTag("minecraft:icon", CompoundTag::create()
+					->setTag("textures", CompoundTag::create()->setString("default", $identifier)))
 				->setTag("minecraft:food", CompoundTag::create()
 					->setInt("nutrition", $properties->nutrition)
 					->setFloat("saturation_modifier", $properties->getSaturationModifier())
