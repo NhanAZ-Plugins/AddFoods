@@ -4,7 +4,7 @@
         "description": "Custom food icons for AddFoodsMods",
         "name": "AddFoodsMods",
         "uuid": "c5692ed2-81ae-85a1-97ea-b6ed9435856e",
-        "version": [2, 0, 0],
+        "version": [2, 0, 1],
         "min_engine_version": [ 1, 18, 0 ]
     },
     "modules": [
@@ -12,7 +12,7 @@
             "description": "AddFoodsMods",
             "type": "resources",
             "uuid": "182cf916-5e46-79fc-817f-f75494668ad2",
-            "version": [2, 0, 0]
+            "version": [2, 0, 1]
         }
     ]
 }
