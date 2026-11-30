@@ -1,36 +1,32 @@
-# AddFoodsMods Plugin v1.0.0
+# AddFoodsMods
 
-The **AddFoodsMods** plugin is an exciting addition to your PocketMine-MP server, allowing you to introduce new and diverse food items to enhance your players' gaming experience. It is compatible with **PocketMine-MP version 5.0.0**.
+AddFoodsMods registers nine custom food items through the Customies item registry. It sends its resource pack to connecting clients. The plugin does not register crafting recipes.
 
-![Plugin Screenshot](imgs/screen.png)
+## Requirements
 
-## Features
+- Axolotl-MP with Customies installed.
+- PHP 8.4.
 
-- Adds various new food items to the game.
-- Customize food crafting recipes.
-- Offers a fun way to enhance your players' gaming experience.
+## Install
 
-## Installation
+1. Build or download `AddFoodsMods.phar`.
+2. Place it in the server `plugins/` directory.
+3. Restart the server and accept the AddFoodsMods resource pack.
 
-1. Make sure you have **PocketMine-MP version 5.0.0 or higher** installed on your server.
-2. Download the latest version of **AddFoodsMods** from [here](https://github.com/Refaltor77/AddFoods/releases/download/1.0.0/AddFoodsMods_v1.0.0.phar) or from [GitHub](https://github.com/Refaltor77/AddFoods).
-3. Place the downloaded `.phar` file into your PocketMine-MP server's plugins folder.
+Customies must load before AddFoodsMods. The plugin metadata declares this dependency.
 
-## Usage
+## Items
 
-Players can enjoy the new food items added by the plugin while playing the game.
+The pack provides icons for beef steak, cheese, pizza, sandwich, tacos, cheesecake, donut, Kinder, and pepperoni. Food nutrition and saturation values match between the server item classes and the Bedrock item components.
 
+The registered cheese identifier remains `addfoods:chesse` to preserve existing item data. Its texture key is `cheese`.
 
-## Contributors
+## Development
 
-- [Refaltor](https://github.com/Refaltor77) - Lead Developer
+Install Composer dependencies, set `CUSTOMIES_ROOT` and `AXOLOTL_POCKETMINE_ROOT` to compatible source checkouts, then run `composer run check`. The repository's GitHub Actions workflow also builds and inspects the PHAR with AxolotlBucketLabs/DevTools.
+
+The resource pack source is in `resources/pack_foods`. Build it with `composer run build:pack`.
 
 ## License
 
-This project is licensed under the [License Name](https://github.com/Refaltor77/AddFoods/blob/main/LICENSE).
-
-## Acknowledgments
-
-We would like to thank the PocketMine-MP community for their support and contributions to this project.
-
----
+The plugin source and included pack are distributed under GPL-3.0-only. See [LICENSE](LICENSE) and [asset attribution](ASSET_ATTRIBUTION.md).
