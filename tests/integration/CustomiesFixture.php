@@ -44,10 +44,11 @@ final class CustomiesFixture implements ConsumerIntegrationFixture{
 			$entry = $entries[$identifier] ?? null;
 			$root = $entry?->getComponentNbt()->getRoot();
 			$components = $root instanceof CompoundTag ? $root->getCompoundTag("components") : null;
+			$itemProperties = $components?->getCompoundTag("item_properties");
 			$food = $components?->getCompoundTag("minecraft:food");
-			$icon = $components?->getCompoundTag("minecraft:icon");
+			$icon = $itemProperties?->getCompoundTag("minecraft:icon");
 			$iconTextures = $icon?->getCompoundTag("textures");
-			if($food === null || $iconTextures === null || $food->getInt("nutrition", -1) !== $nutrition || abs($food->getFloat("saturation_modifier", -1.0) - $saturation / ($nutrition * 2)) > 0.000001 || $iconTextures->getString("default", "") !== $identifier){
+			if($food === null || $itemProperties === null || $components->getCompoundTag("minecraft:icon") !== null || $iconTextures === null || $food->getInt("nutrition", -1) !== $nutrition || abs($food->getFloat("saturation_modifier", -1.0) - $saturation / ($nutrition * 2)) > 0.000001 || $iconTextures->getString("default", "") !== $identifier){
 				throw new RuntimeException("The item registry components do not match Bedrock food and icon data for $identifier");
 			}
 			$saved = \pocketmine\world\format\io\GlobalItemDataHandlers::getSerializer()->serializeType($item);
