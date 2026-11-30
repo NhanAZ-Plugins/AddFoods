@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__, 2);
 $source = $root . DIRECTORY_SEPARATOR . "resources" . DIRECTORY_SEPARATOR . "pack_foods";
-$archivePath = $root . DIRECTORY_SEPARATOR . "resources" . DIRECTORY_SEPARATOR . "AddFoods_RP.mcpack";
+$archivePath = $root . DIRECTORY_SEPARATOR . "build" . DIRECTORY_SEPARATOR . "AddFoods_RP.mcpack";
 $manifest = json_decode((string) file_get_contents($source . DIRECTORY_SEPARATOR . "manifest.json"), true, flags: JSON_THROW_ON_ERROR);
 $atlas = json_decode((string) file_get_contents($source . DIRECTORY_SEPARATOR . "textures" . DIRECTORY_SEPARATOR . "item_texture.json"), true, flags: JSON_THROW_ON_ERROR);
 if(!is_array($manifest) || !is_array($manifest["header"] ?? null) || !is_array($manifest["modules"] ?? null) || count($manifest["modules"]) !== 1 || !is_array($manifest["modules"][0] ?? null)){

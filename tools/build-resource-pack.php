@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__);
 $source = $root . DIRECTORY_SEPARATOR . "resources" . DIRECTORY_SEPARATOR . "pack_foods";
-$output = $root . DIRECTORY_SEPARATOR . "resources" . DIRECTORY_SEPARATOR . "AddFoods_RP.mcpack";
+$outputDirectory = $root . DIRECTORY_SEPARATOR . "build";
+$output = $outputDirectory . DIRECTORY_SEPARATOR . "AddFoods_RP.mcpack";
 $manifestPath = $source . DIRECTORY_SEPARATOR . "manifest.json";
 $manifestBytes = file_get_contents($manifestPath);
 if($manifestBytes === false){
@@ -16,6 +17,9 @@ if(!is_array($manifest) || !is_array($manifest["header"] ?? null) || !is_string(
 }
 if(!class_exists(ZipArchive::class)){
 	throw new RuntimeException("The PHP zip extension is required to build the resource pack");
+}
+if(!is_dir($outputDirectory) && !mkdir($outputDirectory, 0755, true) && !is_dir($outputDirectory)){
+	throw new RuntimeException("Could not create the AddFoods build directory");
 }
 $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, RecursiveDirectoryIterator::SKIP_DOTS));
 $files = [];

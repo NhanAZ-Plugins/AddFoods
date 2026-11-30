@@ -1,5 +1,6 @@
 /build/
 /vendor/
+/virions/ResourcePackManager/
 /.phpunit.cache/
 /.phpstan-cache/
 /resources/AddFoods_RP.mcpack
