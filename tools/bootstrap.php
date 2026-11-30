@@ -9,7 +9,7 @@ if($customiesRoot === false || trim($customiesRoot) === ""){
 }
 $serverRoot = getenv("AXOLOTL_POCKETMINE_ROOT");
 if($serverRoot === false || trim($serverRoot) === ""){
-	$serverRoot = dirname($customiesRoot) . DIRECTORY_SEPARATOR . "PocketMine-MP-custom-content-api";
+	throw new RuntimeException("Set AXOLOTL_POCKETMINE_ROOT to an unmodified official Axolotl-MP checkout with Composer dependencies installed");
 }
 if(!is_file($customiesRoot . DIRECTORY_SEPARATOR . "tools" . DIRECTORY_SEPARATOR . "axolotl-server-bootstrap.php") || !is_file($customiesRoot . DIRECTORY_SEPARATOR . "vendor" . DIRECTORY_SEPARATOR . "autoload.php")){
 	throw new RuntimeException("Set CUSTOMIES_ROOT to a Customies checkout with Composer dependencies installed");

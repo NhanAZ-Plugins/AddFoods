@@ -8,6 +8,7 @@
     "ext-zip": "*"
   },
   "require-dev": {
+    "achedon12/golem": "0.7.0",
     "phpstan/phpstan": "^2.3.7",
     "phpunit/phpunit": "^11.5"
   },
@@ -29,6 +30,11 @@
     "platform-check": true,
     "sort-packages": true
   },
+  "extra": {
+    "golem": {
+      "plugins": ["build/Customies.phar"]
+    }
+  },
   "scripts": {
     "check:composer": "composer validate --strict",
     "build:pack": "@php tools/build-resource-pack.php",
@@ -38,6 +44,7 @@
     "test:resource-pack": "@php tests/integration/validate-resource-pack.php",
     "test:integration": "@php tests/integration/run.php",
     "test:phar": "@php tests/integration/validate-phar.php",
+    "test:golem": "@php vendor/bin/golem --path=. --tests=tests/golem --phar=.dependencies/Axolotl-MP/PocketMine-MP.phar --timeout=600",
     "check": [
       "@check:composer",
       "@build:pack",

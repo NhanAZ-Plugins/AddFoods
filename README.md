@@ -29,4 +29,4 @@ The resource pack source is in `resources/pack_foods`. Build it with `composer r
 
 ## License
 
-The plugin source and included pack are distributed under GPL-3.0-only. See [LICENSE](LICENSE).
+The plugin source and included pack are distributed under GPL-3.0-only. See [LICENSE](LICENSE) and [asset attribution](ASSET_ATTRIBUTION.md).

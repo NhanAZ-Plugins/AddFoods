@@ -9,9 +9,9 @@ if($customiesRoot === false || trim($customiesRoot) === ""){
 }
 $serverRoot = getenv("AXOLOTL_POCKETMINE_ROOT");
 if($serverRoot === false || trim($serverRoot) === ""){
-	$serverRoot = dirname($customiesRoot) . DIRECTORY_SEPARATOR . "PocketMine-MP-custom-content-api";
-	putenv("AXOLOTL_POCKETMINE_ROOT=$serverRoot");
+	throw new RuntimeException("Set AXOLOTL_POCKETMINE_ROOT to an unmodified official Axolotl-MP checkout with Composer dependencies installed");
 }
+putenv("AXOLOTL_POCKETMINE_ROOT=$serverRoot");
 
 $customiesTests = $customiesRoot . DIRECTORY_SEPARATOR . "tests" . DIRECTORY_SEPARATOR . "integration" . DIRECTORY_SEPARATOR . "run.php";
 $fixtureContract = $customiesRoot . DIRECTORY_SEPARATOR . "tests" . DIRECTORY_SEPARATOR . "integration" . DIRECTORY_SEPARATOR . "ConsumerIntegrationFixture.php";

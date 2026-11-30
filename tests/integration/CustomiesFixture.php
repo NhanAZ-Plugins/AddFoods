@@ -31,7 +31,7 @@ final class CustomiesFixture implements ConsumerIntegrationFixture{
 			"addfoods:pepperoni" => [20, 20.0, "pepperoni"]
 		];
 		$entries = [];
-		foreach(TypeConverter::getInstance()->getItemTypeEntries() as $entry){
+		foreach(TypeConverter::getInstance()->getItemTypeDictionary()->getEntries() as $entry){
 			if(isset($expected[$entry->getStringId()])){
 				$entries[$entry->getStringId()] = $entry;
 			}

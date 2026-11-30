@@ -30,7 +30,7 @@ $zip = new ZipArchive();
 if($zip->open($archivePath) !== true){
 	throw new RuntimeException("Build the AddFoods resource pack before validating it");
 }
-foreach(["manifest.json", "textures/item_texture.json"] as $entry){
+foreach(["manifest.json", "textures/item_texture.json", "LICENSE"] as $entry){
 	if($zip->locateName($entry) === false){
 		$zip->close();
 		throw new RuntimeException("The resource pack archive is missing $entry");
