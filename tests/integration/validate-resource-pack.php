@@ -21,12 +21,22 @@ if(!is_string($headerUuid) || !is_string($moduleUuid) || !preg_match('/^[0-9a-f-
 if(!is_array($atlas) || !is_array($atlas["texture_data"] ?? null)){
 	throw new RuntimeException("The item texture atlas has an invalid structure");
 }
-$expectedTextures = ["beef_steak", "cheese", "pizza", "sandwich", "tacos", "cheesecake", "donut", "kinder", "pepperoni"];
-foreach($expectedTextures as $name){
-	$entry = $atlas["texture_data"][$name] ?? null;
+$expectedTextures = [
+	"addfoods:beef_steak" => "beef_steak",
+	"addfoods:chesse" => "cheese",
+	"addfoods:pizza" => "pizza",
+	"addfoods:sandwich" => "sandwich",
+	"addfoods:tacos" => "tacos",
+	"addfoods:cheesecake" => "cheesecake",
+	"addfoods:donut" => "donut",
+	"addfoods:kinder" => "kinder",
+	"addfoods:pepperoni" => "pepperoni"
+];
+foreach($expectedTextures as $key => $fileName){
+	$entry = $atlas["texture_data"][$key] ?? null;
 	$texture = is_array($entry) ? ($entry["textures"] ?? null) : null;
 	if(!is_string($texture) || !is_file($source . DIRECTORY_SEPARATOR . str_replace("/", DIRECTORY_SEPARATOR, $texture) . ".png")){
-		throw new RuntimeException("The item texture atlas references a missing $name texture");
+		throw new RuntimeException("The item texture atlas references a missing $fileName texture under $key");
 	}
 }
 $expectedTranslations = [

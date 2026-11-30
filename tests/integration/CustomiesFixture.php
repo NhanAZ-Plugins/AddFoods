@@ -20,15 +20,15 @@ final class CustomiesFixture implements ConsumerIntegrationFixture{
 	public function register(ItemRegistry $items, BlockRegistry $blocks, EntityRegistry $entities) : array{
 		FoodCatalog::register($items);
 		$expected = [
-			"addfoods:beef_steak" => [10, 20.0, "beef_steak"],
-			"addfoods:chesse" => [5, 15.0, "cheese"],
-			"addfoods:pizza" => [7, 15.0, "pizza"],
-			"addfoods:sandwich" => [12, 20.0, "sandwich"],
-			"addfoods:tacos" => [15, 20.0, "tacos"],
-			"addfoods:cheesecake" => [14, 13.0, "cheesecake"],
-			"addfoods:donut" => [16, 16.0, "donut"],
-			"addfoods:kinder" => [15, 15.0, "kinder"],
-			"addfoods:pepperoni" => [20, 20.0, "pepperoni"]
+			"addfoods:beef_steak" => [10, 20.0],
+			"addfoods:chesse" => [5, 15.0],
+			"addfoods:pizza" => [7, 15.0],
+			"addfoods:sandwich" => [12, 20.0],
+			"addfoods:tacos" => [15, 20.0],
+			"addfoods:cheesecake" => [14, 13.0],
+			"addfoods:donut" => [16, 16.0],
+			"addfoods:kinder" => [15, 15.0],
+			"addfoods:pepperoni" => [20, 20.0]
 		];
 		$entries = [];
 		foreach(TypeConverter::getInstance()->getItemTypeDictionary()->getEntries() as $entry){
@@ -36,7 +36,7 @@ final class CustomiesFixture implements ConsumerIntegrationFixture{
 				$entries[$entry->getStringId()] = $entry;
 			}
 		}
-		foreach($expected as $identifier => [$nutrition, $saturation, $texture]){
+		foreach($expected as $identifier => [$nutrition, $saturation]){
 			$item = $items->get($identifier);
 			if(!$item instanceof AddFood || $item->getFoodRestore() !== $nutrition || abs($item->getSaturationRestore() - $saturation) > 0.000001){
 				throw new RuntimeException("The registered food values do not match the consumer contract for $identifier");
@@ -46,7 +46,7 @@ final class CustomiesFixture implements ConsumerIntegrationFixture{
 			$components = $root instanceof CompoundTag ? $root->getCompoundTag("components") : null;
 			$food = $components?->getCompoundTag("minecraft:food");
 			$icon = $components?->getCompoundTag("minecraft:icon");
-			if($food === null || $icon === null || $food->getInt("nutrition", -1) !== $nutrition || abs($food->getFloat("saturation_modifier", -1.0) - $saturation / ($nutrition * 2)) > 0.000001 || $icon->getString("texture", "") !== $texture){
+			if($food === null || $icon === null || $food->getInt("nutrition", -1) !== $nutrition || abs($food->getFloat("saturation_modifier", -1.0) - $saturation / ($nutrition * 2)) > 0.000001 || $icon->getString("texture", "") !== $identifier){
 				throw new RuntimeException("The item registry components do not match Bedrock food and icon data for $identifier");
 			}
 			$saved = \pocketmine\world\format\io\GlobalItemDataHandlers::getSerializer()->serializeType($item);

@@ -1,31 +1,31 @@
 {
-  "resource_pack_name": "vanilla",
+  "resource_pack_name": "AddFoodsMods",
   "texture_data": {
-    "beef_steak": {
+    "addfoods:beef_steak": {
       "textures": "textures/items/foods/beef_steak"
     },
-    "cheese": {
+    "addfoods:chesse": {
       "textures": "textures/items/foods/cheese"
     },
-    "pizza": {
+    "addfoods:pizza": {
       "textures": "textures/items/foods/pizza"
     },
-    "sandwich": {
+    "addfoods:sandwich": {
       "textures": "textures/items/foods/sandwich"
     },
-    "tacos": {
+    "addfoods:tacos": {
       "textures": "textures/items/foods/tacos"
     },
-    "cheesecake": {
+    "addfoods:cheesecake": {
       "textures": "textures/items/foods/cheesecake"
     },
-    "donut": {
+    "addfoods:donut": {
       "textures": "textures/items/foods/donut"
     },
-    "kinder": {
+    "addfoods:kinder": {
       "textures": "textures/items/foods/kinder"
     },
-    "pepperoni": {
+    "addfoods:pepperoni": {
       "textures": "textures/items/foods/pepperoni"
     }
   },
