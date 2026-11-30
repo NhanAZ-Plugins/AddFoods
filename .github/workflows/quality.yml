@@ -121,3 +121,5 @@ jobs:
         shell: bash
       - name: Run Golem login and packet scenario
         run: composer run test:golem
+        env:
+          AXOLOTL_POCKETMINE_ROOT: ${{ github.workspace }}/.dependencies/Axolotl-MP
