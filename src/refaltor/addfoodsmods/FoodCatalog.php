@@ -7,6 +7,7 @@ namespace refaltor\addfoodsmods;
 use AxolotlBucketLabs\Customies\CreativeInventoryInfo;
 use AxolotlBucketLabs\Customies\ItemComponents;
 use AxolotlBucketLabs\Customies\ItemDefinition;
+use AxolotlBucketLabs\Customies\ItemUseAnimation;
 use AxolotlBucketLabs\Customies\registry\ItemRegistry;
 use pocketmine\inventory\CreativeCategory;
 use pocketmine\item\Food;
@@ -26,7 +27,7 @@ final class FoodCatalog{
 					->icon($food->identifier)
 					->food(nutrition: $food->properties->nutrition, saturationModifier: $food->properties->getSaturationModifier())
 					->useModifiers(duration: self::FOOD_USE_DURATION_SECONDS)
-					->useAnimation("eat"),
+					->useAnimation(ItemUseAnimation::EAT),
 				creativeInfo: new CreativeInventoryInfo(
 					category: CreativeCategory::ITEMS,
 					groupName: "itemGroup.name.miscFood"
