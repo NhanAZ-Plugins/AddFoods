@@ -26,7 +26,7 @@ if(!class_exists($mainClass) || !str_starts_with((string) (new ReflectionClass($
 	throw new RuntimeException("Axolotl-MP did not load the plugin main class from the PHAR");
 }
 $phar = new Phar($artifactPath);
-if(!$phar->offsetExists("resources/pack_foods/manifest.json") || !$phar->offsetExists("src/refaltor/addfoodsmods/FoodCatalog.php")){
+if(!$phar->offsetExists("resources/pack_foods/manifest.json") || !$phar->offsetExists("src/refaltor/addfoodsmods/FoodCatalog.php") || !$phar->offsetExists("src/refaltor/addfoodsmods/FoodCatalogEntry.php")){
 	throw new RuntimeException("The plugin PHAR is missing the item registry source or resource pack");
 }
 fwrite(STDOUT, "Axolotl-MP loaded the AddFoods plugin class from the PHAR with its resource pack source.\n");

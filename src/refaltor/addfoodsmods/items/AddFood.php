@@ -24,4 +24,8 @@ final class AddFood extends Food{
 	public function getSaturationRestore() : float{
 		return $this->properties->saturation;
 	}
+
+	public function getFoodProperties() : FoodProperties{
+		return $this->properties;
+	}
 }
