@@ -24,8 +24,8 @@ final class FoodCatalog{
 				factory: static fn(int $typeId) : Food => new AddFood(new ItemIdentifier($typeId), $food->name, $food->properties),
 				components: ItemComponents::create()
 					->icon($food->identifier)
-					->food($food->properties->nutrition, $food->properties->getSaturationModifier())
-					->useModifiers(self::FOOD_USE_DURATION_SECONDS)
+					->food(nutrition: $food->properties->nutrition, saturationModifier: $food->properties->getSaturationModifier())
+					->useModifiers(duration: self::FOOD_USE_DURATION_SECONDS)
 					->useAnimation("eat"),
 				creativeInfo: new CreativeInventoryInfo(
 					category: CreativeCategory::ITEMS,
