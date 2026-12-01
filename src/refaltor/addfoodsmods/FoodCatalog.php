@@ -22,14 +22,11 @@ final class FoodCatalog{
 			$items->register(new ItemDefinition(
 				identifier: $food->identifier,
 				factory: static fn(int $typeId) : Food => new AddFood(new ItemIdentifier($typeId), $food->name, $food->properties),
-				components: static function(AddFood $item) use ($food) : ItemComponents{
-					$properties = $item->getFoodProperties();
-					return ItemComponents::create()
-						->icon($food->identifier)
-						->food($properties->nutrition, $properties->getSaturationModifier())
-						->useModifiers(self::FOOD_USE_DURATION_SECONDS)
-						->useAnimation("eat");
-				},
+				components: ItemComponents::create()
+					->icon($food->identifier)
+					->food($food->properties->nutrition, $food->properties->getSaturationModifier())
+					->useModifiers(self::FOOD_USE_DURATION_SECONDS)
+					->useAnimation("eat"),
 				creativeInfo: new CreativeInventoryInfo(CreativeCategory::NATURE)
 			));
 		}
