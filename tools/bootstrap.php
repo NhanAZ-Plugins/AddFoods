@@ -21,7 +21,6 @@ if(!is_file($resourcePackManagerSource)){
 putenv("AXOLOTL_POCKETMINE_ROOT=$serverRoot");
 require_once $customiesRoot . DIRECTORY_SEPARATOR . "tools" . DIRECTORY_SEPARATOR . "axolotl-server-bootstrap.php";
 require_once $customiesRoot . DIRECTORY_SEPARATOR . "vendor" . DIRECTORY_SEPARATOR . "autoload.php";
-require_once $customiesRoot . DIRECTORY_SEPARATOR . "tests" . DIRECTORY_SEPARATOR . "integration" . DIRECTORY_SEPARATOR . "ConsumerIntegrationFixture.php";
 require_once $resourcePackManagerSource;
 require_once $repositoryRoot . DIRECTORY_SEPARATOR . "vendor" . DIRECTORY_SEPARATOR . "autoload.php";
 customiesPrioritizeAxolotlAutoloaders();

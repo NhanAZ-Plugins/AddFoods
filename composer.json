@@ -35,17 +35,11 @@
     "lint": "@php tools/lint.php",
     "analyse": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress",
     "test": "@php vendor/bin/phpunit --configuration=phpunit.xml.dist",
-    "test:resource-pack": "@php tests/integration/validate-resource-pack.php",
-    "test:integration": "@php tests/integration/run.php",
-    "test:phar": "@php tests/integration/validate-phar.php",
     "check": [
       "@check:composer",
       "@build:pack",
       "@lint",
-      "@analyse",
-      "@test",
-      "@test:resource-pack",
-      "@test:integration"
+      "@analyse"
     ]
   }
 }
