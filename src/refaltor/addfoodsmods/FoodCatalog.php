@@ -27,7 +27,10 @@ final class FoodCatalog{
 					->food($food->properties->nutrition, $food->properties->getSaturationModifier())
 					->useModifiers(self::FOOD_USE_DURATION_SECONDS)
 					->useAnimation("eat"),
-				creativeInfo: new CreativeInventoryInfo(CreativeCategory::NATURE)
+				creativeInfo: new CreativeInventoryInfo(
+					category: CreativeCategory::ITEMS,
+					groupName: "itemGroup.name.miscFood"
+				)
 			));
 		}
 	}

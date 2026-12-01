@@ -19,6 +19,8 @@ Customies must load before AddFoodsMods. The plugin metadata declares this depen
 
 The pack provides icons for beef steak, cheese, pizza, sandwich, tacos, cheesecake, donut, Kinder, and pepperoni. Food nutrition and saturation values match between the server item classes and the Bedrock item components.
 
+The foods appear in the vanilla Miscellaneous Foods group under Items.
+
 The registered cheese identifier remains `addfoods:chesse` to preserve existing item data. Its texture key is `cheese`.
 
 ## Development
