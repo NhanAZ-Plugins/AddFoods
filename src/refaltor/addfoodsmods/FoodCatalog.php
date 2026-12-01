@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace refaltor\addfoodsmods;
 
 use AxolotlBucketLabs\Customies\CreativeInventoryInfo;
+use AxolotlBucketLabs\Customies\ItemComponents;
+use AxolotlBucketLabs\Customies\ItemDefinition;
 use AxolotlBucketLabs\Customies\registry\ItemRegistry;
 use InvalidArgumentException;
 use pocketmine\inventory\CreativeCategory;
 use pocketmine\item\Food;
 use pocketmine\item\Item;
 use pocketmine\item\ItemIdentifier;
-use pocketmine\nbt\tag\ByteTag;
-use pocketmine\nbt\tag\CompoundTag;
 use refaltor\addfoodsmods\items\AddFood;
 
 final class FoodCatalog{
@@ -33,33 +33,21 @@ final class FoodCatalog{
 		foreach(self::FOODS as $identifier => $definition){
 			$properties = new FoodProperties($definition["nutrition"], $definition["saturation"]);
 			$name = $definition["name"];
-			$items->register(
-				$identifier,
-				static fn(int $typeId) : Food => new AddFood(new ItemIdentifier($typeId), $name, $properties),
-				static fn(int $typeId, Item $item) : CompoundTag => self::createComponentData($typeId, $identifier, $properties, $item),
-				new CreativeInventoryInfo(CreativeCategory::NATURE)
-			);
+			$items->register(new ItemDefinition(
+				identifier: $identifier,
+				factory: static fn(int $typeId) : Food => new AddFood(new ItemIdentifier($typeId), $name, $properties),
+				components: static function(AddFood $item) use ($identifier, $properties) : ItemComponents{
+					if($item->getFoodRestore() !== $properties->nutrition || $item->getSaturationRestore() !== $properties->saturation){
+						throw new InvalidArgumentException("Invalid food definition for $identifier");
+					}
+					return ItemComponents::create()
+						->icon($identifier)
+						->food($properties->nutrition, $properties->getSaturationModifier())
+						->useModifiers(1.6)
+						->useAnimation("eat");
+				},
+				creativeInfo: new CreativeInventoryInfo(CreativeCategory::NATURE)
+			));
 		}
-	}
-
-	private static function createComponentData(int $typeId, string $identifier, FoodProperties $properties, Item $item) : CompoundTag{
-		if(!$item instanceof AddFood || $item->getFoodRestore() !== $properties->nutrition || $item->getSaturationRestore() !== $properties->saturation){
-			throw new InvalidArgumentException("Invalid food definition for $identifier");
-		}
-		return CompoundTag::create()
-			->setTag("components", CompoundTag::create()
-				->setTag("item_properties", CompoundTag::create()
-					->setTag("minecraft:icon", CompoundTag::create()
-						->setTag("textures", CompoundTag::create()->setString("default", $identifier))))
-				->setTag("minecraft:food", CompoundTag::create()
-					->setInt("nutrition", $properties->nutrition)
-					->setFloat("saturation_modifier", $properties->getSaturationModifier())
-					->setTag("can_always_eat", new ByteTag(0)))
-				->setTag("minecraft:use_modifiers", CompoundTag::create()
-					->setFloat("use_duration", 1.6)
-					->setFloat("movement_modifier", 0.35))
-				->setString("minecraft:use_animation", "eat"))
-			->setInt("id", $typeId)
-			->setString("name", $identifier);
 	}
 }
