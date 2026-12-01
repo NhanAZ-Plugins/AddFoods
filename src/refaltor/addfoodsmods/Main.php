@@ -42,7 +42,7 @@ final class Main extends PluginBase{
 	}
 
 	private function registerResourcePack() : void{
-		$packPath = ResourcePackManager::compile($this, "pack_foods");
+		$packPath = ResourcePackManager::compile($this);
 		if($packPath === null){
 			throw new PluginException("Could not compile the AddFoods resource pack");
 		}

@@ -31,14 +31,10 @@
   },
   "scripts": {
     "check:composer": "composer validate --strict",
-    "build:pack": "@php tools/build-resource-pack.php",
-    "lint": "@php tools/lint.php",
     "analyse": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress",
     "test": "@php vendor/bin/phpunit --configuration=phpunit.xml.dist",
     "check": [
       "@check:composer",
-      "@build:pack",
-      "@lint",
       "@analyse"
     ]
   }

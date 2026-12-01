@@ -25,9 +25,9 @@ The registered cheese identifier remains `addfoods:chesse` to preserve existing 
 
 ## Development
 
-Install Composer dependencies and check out ResourcePackManager `v2.0.0` into `virions/ResourcePackManager`. Set `CUSTOMIES_ROOT` and `AXOLOTL_POCKETMINE_ROOT` to compatible source checkouts, then run `composer run check`. The repository's GitHub Actions workflow builds and inspects the PHAR with AxolotlBucketLabs/DevTools. At startup, ResourcePackManager compiles the pack source from `resources/pack_foods/` and registers it with the server.
+Install Composer dependencies and check out ResourcePackManager `v2.0.0` into `virions/ResourcePackManager`. Set `CUSTOMIES_ROOT` and `AXOLOTL_POCKETMINE_ROOT` to compatible source checkouts, then run `composer run check`. GitHub Actions also builds the PHAR with AxolotlBucketLabs/DevTools. At startup, ResourcePackManager compiles and registers the pack from `resources/AddFoodsMods/`, which matches the plugin name in `plugin.yml`.
 
-The resource pack source is in `resources/pack_foods`. Build it with `composer run build:pack`.
+The resource pack source uses standard Bedrock paths under `resources/AddFoodsMods/`.
 
 ## License
 
