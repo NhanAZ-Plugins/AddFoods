@@ -25,14 +25,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: AxolotlBucketLabs/ResourcePackManager
-          ref: b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0
+          ref: f26958a56e81b08f317187e85f175f278f1fdbd2
           path: virions/ResourcePackManager
           persist-credentials: false
       - name: Resolve compatible source revisions
         id: refs
         env:
-          AXOLOTL_REF: 6726c0e7ce7d7162fd19a7a5c18b461690fb56dd
-          CUSTOMIES_REF: 657d79baa3f4cc4c79b1501118f0798e1f183a9d
+          AXOLOTL_REF: 155f7209e725cf70dc0dd684479d791a7310990e
+          CUSTOMIES_REF: ea3253e3bc47d662b92d0ce580636778a3a318c9
         run: |
           set -euo pipefail
           for value in "$AXOLOTL_REF" "$CUSTOMIES_REF"; do
