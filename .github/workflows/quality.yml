@@ -89,7 +89,7 @@ jobs:
         run: composer run check
       - name: Build and inspect with DevTools
         id: build
-        uses: AxolotlBucketLabs/DevTools@ced366aefd00f3023100319bb69bc1d650a91ccc # v4.1.3
+        uses: AxolotlBucketLabs/DevTools@latest
         with:
           project: .
           output: build
